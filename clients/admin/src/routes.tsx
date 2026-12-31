@@ -30,6 +30,7 @@ import {
 } from './apps/api';
 import { lazyAutomationEditorScreen, lazyAutomationsScreen } from './automations/api';
 import { lazyCommentsScreen } from './comments/api';
+import { lazyContentHealthScreen } from './content-health/api';
 import { lazyMigrateScreen } from './migrate/api';
 import { lazyMemberActivityScreen, membersRouteChildren } from './members/api';
 import { OnboardingRedirect, lazyOnboardingScreen } from './onboarding/api';
@@ -70,6 +71,11 @@ const appRoutes: RouteObject[] = [
     path: '/tags',
     handle: { requiresAccess: canManageTags } satisfies AccessRouteHandle,
     lazy: lazyComponent(lazyTagsScreen),
+  },
+  {
+    path: '/content-health',
+    handle: { requiresAccess: hasAdminAccess } satisfies AccessRouteHandle,
+    lazy: lazyComponent(lazyContentHealthScreen),
   },
   {
     path: '/comments',

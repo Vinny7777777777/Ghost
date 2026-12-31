@@ -39,6 +39,10 @@ module.exports = {
     return apiFramework.pipeline(require('./authentication').default, localUtils);
   },
 
+  get contentHealth() {
+    return apiFramework.pipeline(require('./content-health'), localUtils);
+  },
+
   get db() {
     return apiFramework.pipeline(require('./db'), localUtils);
   },

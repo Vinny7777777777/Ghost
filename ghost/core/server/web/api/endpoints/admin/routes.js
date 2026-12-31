@@ -675,6 +675,9 @@ module.exports = function apiRoutes() {
   // Feedback
   router.get('/feedback/:id', mw.authAdminApi, http(api.feedbackMembers.browse));
 
+  // Content health
+  router.get('/content_health', mw.authAdminApi, http(api.contentHealth.browse));
+
   // Search index
   router.get('/search-index/posts', mw.authAdminApi, http(api.searchIndex.fetchPosts));
   router.get('/search-index/pages', mw.authAdminApi, http(api.searchIndex.fetchPages));

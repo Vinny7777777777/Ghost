@@ -14,6 +14,7 @@ import {
   canManageAutomations,
   canManageMembers,
   canManageTags,
+  hasAdminAccess,
 } from '@tryghost/admin-x-framework/api/users';
 import { NavGroup } from './nav-group';
 import { NavMenuItem } from './nav-menu-item';
@@ -111,6 +112,7 @@ function NavContent({ ...props }: React.ComponentProps<typeof SidebarGroup>) {
   const isMemberActivityActive = useIsActiveLink({ path: 'members-activity' });
 
   const showTags = currentUser && canManageTags(currentUser);
+  const showContentHealth = currentUser && hasAdminAccess(currentUser);
   const showMembers = currentUser && canManageMembers(currentUser);
   const showAutomations = currentUser && canManageAutomations(currentUser);
   const commentsEnabled = getSettingValue<string>(settingsData?.settings, 'comments_enabled');
@@ -162,6 +164,15 @@ function NavContent({ ...props }: React.ComponentProps<typeof SidebarGroup>) {
           <NavMenuItem.Link to="tags" activeOnSubpath>
             <LucideIcon.Tag />
             <NavMenuItem.Label>Tags</NavMenuItem.Label>
+          </NavMenuItem.Link>
+        </NavMenuItem>
+      )}
+
+      {showContentHealth && (
+        <NavMenuItem>
+          <NavMenuItem.Link to="content-health" activeOnSubpath>
+            <LucideIcon.HeartPulse />
+            <NavMenuItem.Label>Content health</NavMenuItem.Label>
           </NavMenuItem.Link>
         </NavMenuItem>
       )}
